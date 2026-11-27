@@ -26,7 +26,7 @@ The Extension only makes external network requests in the following user-driven 
 
 ## 4. Contact
 
-If you have questions about this Privacy Policy, please contact: **[Your Contact Email]**
+If you have questions about this Privacy Policy, please contact: **antiproster@gmail.com**
 
 ---
 
@@ -43,4 +43,4 @@ ReadEasily（以下简称「本扩展」）用于在保留原网页阅读体验�
    - 仅在您主动开启并配置了 OpenAI 兼容接口与 API Key 时，才将文章标题与截取正文发送至您指定的模型接口生成简介。
    - 仅在您主动点击同步时，才会通过 `chrome.storage.sync` 或 Google Drive（`drive.file` 权限，仅读写 `readeasily-vocabularies.json`）同步已掌握词库。
 4. **数据控制与删除**：您可随时在扩展设置页导出、移除或清空已掌握词库，或在卸载扩展后清除全部本地数据。
-5. **联系方式**：如有隐私相关问题，请联系 **[您的联系邮箱]**。
+5. **联系方式**：如有隐私相关问题，请联系 **antiproster@gmail.com**。
