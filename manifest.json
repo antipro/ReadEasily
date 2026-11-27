@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "ReadEasily — 核心生词预习卡",
+  "version": "1.0.0",
+  "description": "保留原网页阅读体验，在侧边自动提取本帖核心生词、英英释义与默认折叠中文翻译（本地 ECDICT + 在线词典兜底）。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "src/content/extractor.js",
+        "src/content/scorer.js",
+        "src/content/highlighter.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "ReadEasily 设置与词库",
+    "default_icon": {
+      "16": "src/icons/icon16.png",
+      "48": "src/icons/icon48.png",
+      "128": "src/icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "src/icons/icon16.png",
+    "48": "src/icons/icon48.png",
+    "128": "src/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/ngsl.json"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

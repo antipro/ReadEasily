@@ -1,0 +1,10 @@
+{
+  "name": "readeasily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReadEasily Chrome Extension - Core vocabulary preview card",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build:data": "python3 scripts/build-data.py"
+  }
+}

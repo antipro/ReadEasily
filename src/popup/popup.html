@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadEasily</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">📖 ReadEasily</div>
+      <label class="switch" title="启用/暂停自动生词预习">
+        <input type="checkbox" id="toggle-enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <p class="desc">保留原网页阅读体验，在侧边自动提取核心生词（本地 ECDICT + 在线词典兜底）。</p>
+
+    <div class="stats-card">
+      <div class="stat-label">已掌握词库</div>
+      <div class="stat-value"><span id="mastered-count">0</span> 词</div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-rescan" class="btn btn-primary" type="button">重新扫描当前页面</button>
+      <button id="btn-open-options" class="btn btn-secondary" type="button">⚙️ 设置与跨设备同步</button>
+    </div>
+
+    <div id="status-msg" class="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

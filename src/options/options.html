@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadEasily 设置与同步</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>📖 ReadEasily 设置与跨设备同步</h1>
+        <p class="subtitle">保留原网页阅读体验，管理已掌握词库、AI 简介模型与 Google Drive 同步</p>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </header>
+
+    <main class="grid">
+      <!-- 1. General & Vocabulary -->
+      <section class="card">
+        <div class="card-header">
+          <h2>📚 基本设置与已掌握词库</h2>
+          <label class="switch" title="启用/暂停自动生词预习">
+            <input type="checkbox" id="opt-enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="stat-pill">已掌握：<strong id="vocab-count">0</strong> 词</div>
+          <input type="search" id="vocab-search" placeholder="搜索已掌握词汇…" />
+          <button id="btn-export-json" class="btn btn-secondary" type="button">导出 JSON</button>
+          <button id="btn-import-json" class="btn btn-secondary" type="button">导入合并 JSON</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+          <button id="btn-clear-vocab" class="btn btn-danger" type="button">清空词库</button>
+        </div>
+
+        <div id="vocab-list" class="vocab-chips"></div>
+      </section>
+
+      <!-- 2. LLM Summary -->
+      <section class="card">
+        <div class="card-header">
+          <h2>📝 AI 简介设置（约 50 词）</h2>
+          <label class="switch" title="启用/关闭 AI 简介">
+            <input type="checkbox" id="llm-enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="presets">
+          <span>快速填入：</span>
+          <button type="button" class="chip-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+          <button type="button" class="chip-btn" data-url="https://api.deepseek.com" data-model="deepseek-chat">DeepSeek</button>
+          <button type="button" class="chip-btn" data-url="http://localhost:11434/v1" data-model="llama3.2">Ollama 本地</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>API Base URL（OpenAI 兼容）</span>
+            <input type="text" id="llm-base-url" placeholder="https://api.deepseek.com" />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input type="text" id="llm-model" placeholder="deepseek-chat" />
+          </label>
+          <label class="field full">
+            <span>API Key</span>
+            <input type="password" id="llm-api-key" placeholder="sk-..." />
+          </label>
+        </div>
+
+        <div class="card-actions">
+          <button id="btn-save-llm" class="btn btn-primary" type="button">保存 AI 设置</button>
+        </div>
+      </section>
+
+      <!-- 3. Cross-Device Sync (Zero OAuth) -->
+      <section class="card">
+        <div class="card-header">
+          <h2>☁️ 跨设备同步（免 OAuth 配置）</h2>
+          <span id="sync-last-time" class="muted">尚未同步</span>
+        </div>
+
+        <p class="help-text">
+          使用 <strong>Chrome 账号自动同步</strong>（<code>chrome.storage.sync</code>），登录同一 Google 账号的电脑/Chrome 浏览器无需任何密钥即可自动同步词库；也可通过导出/导入 JSON 存入 Google Drive 文件夹备份。
+        </p>
+
+        <div class="card-actions">
+          <button id="btn-chrome-sync-push" class="btn btn-primary" type="button">同步到 Chrome 账号</button>
+          <button id="btn-chrome-sync-pull" class="btn btn-secondary" type="button">从 Chrome 账号合并</button>
+          <button id="btn-drive-upload" class="btn btn-secondary" type="button">Google 登录保存到 Drive</button>
+          <button id="btn-drive-download" class="btn btn-secondary" type="button">从 Google Drive 合并</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
